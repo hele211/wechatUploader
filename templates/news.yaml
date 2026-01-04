@@ -1,0 +1,48 @@
+name: "news"
+display_name: "新闻文章"
+description: "新闻类文章模板，包含日期、地点、来源等信息"
+
+metadata:
+  required:
+    - title
+    - author
+    - publish_date
+  optional:
+    - category
+    - tags
+    - location
+    - sources
+    - cover_image
+
+sections:
+  required:
+    - introduction
+    - body
+  optional:
+    - conclusion
+    - related_articles
+
+images:
+  cover_required: true
+  inline_allowed: true
+  max_count: 10
+
+html_template: |
+  <div class="article-news">
+    <h1>{{title}}</h1>
+    <div class="meta">
+      <span class="author">作者：{{author}}</span>
+      <span class="date">发布时间：{{publish_date}}</span>
+      {% if location %}<span class="location">地点：{{location}}</span>{% endif %}
+    </div>
+    <div class="content">
+      {{content}}
+    </div>
+    {% if sources %}
+    <div class="sources">
+      <h3>来源</h3>
+      <p>{{sources}}</p>
+    </div>
+    {% endif %}
+  </div>
+

@@ -1,0 +1,36 @@
+name: "standard"
+display_name: "标准文章"
+description: "基本文章模板，适用于一般文章格式"
+
+metadata:
+  required:
+    - title
+    - author
+  optional:
+    - publish_date
+    - category
+    - tags
+    - cover_image
+
+sections:
+  required:
+    - body
+  optional:
+    - introduction
+    - conclusion
+
+images:
+  cover_required: false
+  inline_allowed: true
+  max_count: 20
+
+html_template: |
+  <div class="article-standard">
+    <h1>{{title}}</h1>
+    {% if author %}<div class="author">作者：{{author}}</div>{% endif %}
+    {% if publish_date %}<div class="date">发布时间：{{publish_date}}</div>{% endif %}
+    <div class="content">
+      {{content}}
+    </div>
+  </div>
+

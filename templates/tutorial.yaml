@@ -1,0 +1,55 @@
+name: "tutorial"
+display_name: "教程文章"
+description: "教程类文章模板，适用于步骤说明、操作指南等"
+
+metadata:
+  required:
+    - title
+    - author
+  optional:
+    - publish_date
+    - category
+    - tags
+    - prerequisites
+    - summary
+    - cover_image
+
+sections:
+  required:
+    - introduction
+    - body
+  optional:
+    - prerequisites
+    - steps
+    - summary
+    - conclusion
+
+images:
+  cover_required: false
+  inline_allowed: true
+  max_count: 15
+
+html_template: |
+  <div class="article-tutorial">
+    <h1>{{title}}</h1>
+    <div class="meta">
+      {% if author %}<span class="author">作者：{{author}}</span>{% endif %}
+      {% if publish_date %}<span class="date">发布时间：{{publish_date}}</span>{% endif %}
+    </div>
+    {% if prerequisites %}
+    <div class="prerequisites">
+      <h3>前置条件</h3>
+      <p>{{prerequisites}}</p>
+    </div>
+    {% endif %}
+    <div class="content">
+      {{content}}
+    </div>
+    {% if summary %}
+    <div class="summary">
+      <h3>总结</h3>
+      <p>{{summary}}</p>
+    </div>
+    {% endif %}
+  </div>
+

@@ -1,0 +1,66 @@
+name: "review"
+display_name: "评测文章"
+description: "产品评测类文章模板，包含评分、优缺点等"
+
+metadata:
+  required:
+    - title
+    - author
+  optional:
+    - publish_date
+    - category
+    - tags
+    - product_name
+    - rating
+    - pros
+    - cons
+    - cover_image
+
+sections:
+  required:
+    - introduction
+    - body
+  optional:
+    - conclusion
+    - rating
+    - pros_cons
+
+images:
+  cover_required: true
+  inline_allowed: true
+  max_count: 12
+
+html_template: |
+  <div class="article-review">
+    <h1>{{title}}</h1>
+    <div class="meta">
+      {% if author %}<span class="author">作者：{{author}}</span>{% endif %}
+      {% if publish_date %}<span class="date">发布时间：{{publish_date}}</span>{% endif %}
+      {% if product_name %}<span class="product">产品：{{product_name}}</span>{% endif %}
+    </div>
+    {% if rating %}
+    <div class="rating">
+      <h3>评分：{{rating}}/10</h3>
+    </div>
+    {% endif %}
+    <div class="content">
+      {{content}}
+    </div>
+    {% if pros or cons %}
+    <div class="pros-cons">
+      {% if pros %}
+      <div class="pros">
+        <h3>优点</h3>
+        <p>{{pros}}</p>
+      </div>
+      {% endif %}
+      {% if cons %}
+      <div class="cons">
+        <h3>缺点</h3>
+        <p>{{cons}}</p>
+      </div>
+      {% endif %}
+    </div>
+    {% endif %}
+  </div>
+
